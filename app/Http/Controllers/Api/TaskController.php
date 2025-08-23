@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,10 @@ class TaskController extends Controller
         ]);
 
         $task = Task::create($data);
+
+        // Actualizar progreso del proyecto
+        $task->project->updateProgress();
+
         return response()->json($task, 201);
     }
 
@@ -41,6 +46,10 @@ class TaskController extends Controller
         ]);
 
         $task->update($data);
+
+        // Actualizar progreso del proyecto
+        $task->project->updateProgress();
+
         return response()->json($task);
     }
 

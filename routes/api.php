@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
+use App\Models\User;
 
 // Rutas públicas
 Route::post('/register', [AuthController::class, 'register']);
@@ -17,6 +18,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('projects', ProjectController::class);
     Route::apiResource('tasks', TaskController::class);
 
+    Route::get('/projects', [ProjectController::class, 'index']);
+    Route::get('/projects/{project}', [ProjectController::class, 'show']);
+    Route::post('/projects', [ProjectController::class, 'store']);
+
     Route::get('/tasks/project/{project}', [TaskController::class, 'byProject']);
     Route::get('/tasks/user/{user}', [TaskController::class, 'byUser']);
+});
+
+Route::middleware('auth:sanctum')->get('/users', function () {
+    $user = request()->user();
+    if (! $user->is_admin) {
+        return response()->json(['message' => 'No autorizado'], 403);
+    }
+    return User::all();
 });
