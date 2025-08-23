@@ -1,14 +1,38 @@
 <template>
-  <div>
-    <h3>{{ isEdit ? 'Editar Proyecto' : 'Crear Proyecto' }}</h3>
-    <form @submit.prevent="handleSubmit">
-      <input v-model="name" type="text" placeholder="Nombre del proyecto" required />
-      <textarea v-model="description" placeholder="Descripción"></textarea>
-      <button type="submit">{{ isEdit ? 'Actualizar' : 'Crear' }}</button>
-    </form>
-    <p v-if="error">{{ error }}</p>
-  </div>
+    <div class="max-w-lg mx-auto p-6 bg-white rounded-2xl shadow-lg space-y-6">
+        <!-- Título -->
+        <h3 class="text-2xl font-bold text-gray-800">
+            {{ isEdit ? 'Editar Proyecto' : 'Crear Proyecto' }}
+        </h3>
+
+        <!-- Formulario -->
+        <form @submit.prevent="handleSubmit" class="space-y-4">
+            <!-- Campo nombre -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Nombre del proyecto</label>
+                <input v-model="name" type="text" placeholder="Ingresa el nombre" required
+                    class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+
+            <!-- Campo descripción -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Descripción</label>
+                <textarea v-model="description" placeholder="Describe el proyecto" rows="4"
+                    class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Botón enviar -->
+            <button type="submit"
+                class="w-full py-3 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition duration-200">
+                {{ isEdit ? 'Actualizar' : 'Crear' }}
+            </button>
+        </form>
+
+        <!-- Mensaje de error -->
+        <p v-if="error" class="text-red-600 font-medium">{{ error }}</p>
+    </div>
 </template>
+
 
 <script>
 import { ref, watch } from 'vue';

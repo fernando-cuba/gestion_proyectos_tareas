@@ -1,27 +1,59 @@
 <template>
-  <div>
-    <b>{{ isEdit ? 'Editar Tarea' : 'Crear Tarea' }}</b>
-    <form @submit.prevent="handleSubmit">
-      <input v-model="title" type="text" placeholder="Título" required />
-      <textarea v-model="description" placeholder="Descripción"></textarea>
-      
-      <select v-model="status">
-        <option value="pending">Pendiente</option>
-        <option value="in_progress">En progreso</option>
-        <option value="completed">Completada</option>
-      </select>
+    <div class="p-6 bg-gray-100 min-h-screen flex items-center justify-center">
+        <div class="w-full max-w-md bg-white shadow-lg rounded-2xl p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                {{ isEdit ? 'Editar Tarea' : 'Crear Tarea' }}
+            </h2>
 
-      <select v-model="user_id">
-        <option :value="null">Sin asignar</option>Crear Tarea
+            <form @submit.prevent="handleSubmit" class="space-y-4">
+                <!-- Título -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Título</label>
+                    <input v-model="title" type="text" placeholder="Ingresa el título" required
+                        class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                </div>
 
-        <option v-for="u in users" :key="u.id" :value="u.id">{{ u.name }}</option>
-      </select>
+                <!-- Descripción -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+                    <textarea v-model="description" placeholder="Agrega detalles de la tarea" rows="3"
+                        class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none"></textarea>
+                </div>
 
-      <button type="submit">{{ isEdit ? 'Actualizar' : 'Crear' }}</button>
-    </form>
-    <p v-if="error">{{ error }}</p>
-  </div>
+                <!-- Estado -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                    <select v-model="status"
+                        class="w-full border rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option value="pending">Pendiente</option>
+                        <option value="in_progress">En progreso</option>
+                        <option value="completed">Completada</option>
+                    </select>
+                </div>
+
+                <!-- Usuario asignado -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Asignar a</label>
+                    <select v-model="user_id"
+                        class="w-full border rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option :value="null">Sin asignar</option>
+                        <option v-for="u in users" :key="u.id" :value="u.id">{{ u.name }}</option>
+                    </select>
+                </div>
+
+                <!-- Botón -->
+                <button type="submit"
+                    class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition">
+                    {{ isEdit ? 'Actualizar' : 'Crear' }}
+                </button>
+            </form>
+
+            <!-- Error -->
+            <p v-if="error" class="text-red-600 text-sm mt-4 text-center">{{ error }}</p>
+        </div>
+    </div>
 </template>
+
 
 <script>
 import { ref, onMounted, watch } from 'vue';
