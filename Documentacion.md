@@ -40,6 +40,22 @@ php artisan make:request UpdateProjectRequest
 php artisan make:request StoreTaskRequest
 php artisan make:request UpdateTaskRequest
 ```
+- Instalar dependencias
+```bash
+npm install vue@3 vue-router@4 pinia axios
+```
+- Instalar dependencias de Node
+```bash
+npm install
+```
+- Compilar assets en modo dev
+```bash
+npm run dev
+```
+- Levantar servidor Laravel
+```bash
+php artisan serve
+```
 
 
 # Codigo
