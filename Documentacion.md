@@ -19,6 +19,28 @@ php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
 ```bash
 php artisan migrate
 ```
+- Creamos modelos:
+```bash
+php artisan make:model Project -m
+php artisan make:model Task -m
+```
+- Controlador de autenticación
+```bash
+php artisan make:controller Api/AuthController
+```
+- Controladores de proyectos y tareas (API)
+```bash
+php artisan make:controller Api/ProjectController --api
+php artisan make:controller Api/TaskController --api
+```
+- Requests de validación
+```bash
+php artisan make:request StoreProjectRequest
+php artisan make:request UpdateProjectRequest
+php artisan make:request StoreTaskRequest
+php artisan make:request UpdateTaskRequest
+```
+
 
 # Codigo
 - Agregamos configuraciones a User.php
