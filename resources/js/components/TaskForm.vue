@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h3>{{ isEdit ? 'Editar Tarea' : 'Crear Tarea' }}</h3>
+    <b>{{ isEdit ? 'Editar Tarea' : 'Crear Tarea' }}</b>
     <form @submit.prevent="handleSubmit">
       <input v-model="title" type="text" placeholder="Título" required />
       <textarea v-model="description" placeholder="Descripción"></textarea>
@@ -12,7 +12,8 @@
       </select>
 
       <select v-model="user_id">
-        <option :value="null">Sin asignar</option>
+        <option :value="null">Sin asignar</option>Crear Tarea
+
         <option v-for="u in users" :key="u.id" :value="u.id">{{ u.name }}</option>
       </select>
 
