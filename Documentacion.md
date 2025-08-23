@@ -44,10 +44,6 @@ php artisan make:request UpdateTaskRequest
 ```bash
 npm install vue@3 vue-router@4 pinia axios
 ```
-- Instalar dependencias de Node
-```bash
-npm install
-```
 - Compilar assets en modo dev
 ```bash
 npm run dev

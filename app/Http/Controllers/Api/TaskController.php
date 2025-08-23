@@ -1,49 +1,62 @@
 <?php
-
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Task;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return response()->json(Task::with('project', 'user')->get());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'title'       => 'required|string|max:150',
+            'description' => 'nullable|string',
+            'project_id'  => 'required|exists:projects,id',
+            'user_id'     => 'nullable|exists:users,id',
+            'status'      => 'required|in:pending,in_progress,completed',
+        ]);
+
+        $task = Task::create($data);
+        return response()->json($task, 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Task $task)
     {
-        //
+        return response()->json($task->load('project', 'user'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Task $task)
     {
-        //
+        $data = $request->validate([
+            'title'       => 'sometimes|string|max:150',
+            'description' => 'nullable|string',
+            'user_id'     => 'nullable|exists:users,id',
+            'status'      => 'sometimes|in:pending,in_progress,completed',
+        ]);
+
+        $task->update($data);
+        return response()->json($task);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Task $task)
     {
-        //
+        $task->delete();
+        return response()->json(['message' => 'Tarea eliminada']);
+    }
+
+    public function byProject($projectId)
+    {
+        return response()->json(Task::where('project_id', $projectId)->get());
+    }
+
+    public function byUser($userId)
+    {
+        return response()->json(Task::where('user_id', $userId)->get());
     }
 }
