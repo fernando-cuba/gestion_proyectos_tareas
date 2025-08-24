@@ -1,0 +1,1470 @@
+{
+	"info": {
+		"_postman_id": "bc63fe8d-1cea-4ab2-857a-90f9a16f1e79",
+		"name": "Administracion de proyectos y Tareas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28529384"
+	},
+	"item": [
+		{
+			"name": "Usuarios",
+			"item": [
+				{
+					"name": "Registro de usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Fernando Cuba\",\n    \"email\": \"lfernando.cubar@gmail.com\",\n    \"password\": \"pass1234\",\n    \"password_confirmation\": \"pass1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/register",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Usuario registrado",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Fernando Cuba\",\n    \"email\": \"lfernando.cubar@gmail.com\",\n    \"password\": \"pass1234\",\n    \"password_confirmation\": \"pass1234\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/register",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"register"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 18:51:59 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Usuario registrado correctamente\",\n    \"user\": {\n        \"name\": \"Fernando Cuba\",\n        \"email\": \"lfernando.cubar@gmail.com\",\n        \"updated_at\": \"2025-08-23T18:51:59.000000Z\",\n        \"created_at\": \"2025-08-23T18:51:59.000000Z\",\n        \"id\": 2\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"lfernando.cubar@gmail.com\",\n    \"password\": \"pass1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/login",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Login exitoso",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"lfernando.cubar@gmail.com\",\n    \"password\": \"pass1234\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/login",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 18:54:14 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"token\": \"1|14jOwaUkzNP1dC7hDVnyzg3OBgT1e8iKvddqcsyq65aa6e93\",\n    \"user\": {\n        \"id\": 2,\n        \"name\": \"Fernando Cuba\",\n        \"email\": \"lfernando.cubar@gmail.com\",\n        \"email_verified_at\": null,\n        \"created_at\": \"2025-08-23T18:51:59.000000Z\",\n        \"updated_at\": \"2025-08-23T18:51:59.000000Z\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Consultar Perfil",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/profile",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"profile"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Perfil consultado",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/profile",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"profile"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 18:56:24 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 2,\n    \"name\": \"Fernando Cuba\",\n    \"email\": \"lfernando.cubar@gmail.com\",\n    \"email_verified_at\": null,\n    \"created_at\": \"2025-08-23T18:51:59.000000Z\",\n    \"updated_at\": \"2025-08-23T18:51:59.000000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Cerrar sesion",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/logout",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Sesion cerrada",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/logout",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"logout"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:20:11 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Sesión cerrada\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Filtrar tareas por usuario",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/tasks/user/1",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"tasks",
+								"user",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Tareas filtradas por usuario",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/tasks/user/1",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"tasks",
+										"user",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 20:27:39 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"title\": \"Configurar maquina\",\n        \"description\": \"Instalar programas y paquetes\",\n        \"project_id\": 1,\n        \"user_id\": 1,\n        \"status\": \"pending\",\n        \"progress\": 0,\n        \"created_at\": \"2025-08-23T20:24:22.000000Z\",\n        \"updated_at\": \"2025-08-23T20:24:22.000000Z\"\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/logout",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Proyectos",
+			"item": [
+				{
+					"name": "Crear proyecto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Proyecto Prueba\",\n    \"description\": \"Ejemplo de creacion de proyecto\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/projects",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"projects"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Proyecto creado",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Proyecto Prueba\",\n    \"description\": \"Ejemplo de creacion de proyecto\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/projects",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"projects"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 18:58:49 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"Proyecto Prueba\",\n    \"description\": \"Ejemplo de creacion de proyecto\",\n    \"user_id\": 2,\n    \"updated_at\": \"2025-08-23T18:58:49.000000Z\",\n    \"created_at\": \"2025-08-23T18:58:49.000000Z\",\n    \"id\": 1\n}"
+						}
+					]
+				},
+				{
+					"name": "Listar proyectos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/projects",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"projects"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Proyectos consultados",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/projects",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"projects"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 18:59:32 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Proyecto Prueba\",\n        \"description\": \"Ejemplo de creacion de proyecto\",\n        \"user_id\": 2,\n        \"progress\": 0,\n        \"created_at\": \"2025-08-23T18:58:49.000000Z\",\n        \"updated_at\": \"2025-08-23T18:58:49.000000Z\",\n        \"tasks\": []\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Filtrar tareas por proyecto",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/tasks/project/7",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"tasks",
+								"project",
+								"7"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Tareas filtradas por proyecto 1",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/tasks/project/1",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"tasks",
+										"project",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 20:26:38 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"title\": \"Configurar maquina\",\n        \"description\": \"Instalar programas y paquetes\",\n        \"project_id\": 1,\n        \"user_id\": 1,\n        \"status\": \"pending\",\n        \"progress\": 0,\n        \"created_at\": \"2025-08-23T20:24:22.000000Z\",\n        \"updated_at\": \"2025-08-23T20:24:22.000000Z\"\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Obtener un proyecto específico",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/projects/7",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"projects",
+								"7"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Obtener proyecto especifico",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/projects/7",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"projects",
+										"7"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:21:43 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 7,\n    \"name\": \"Web\",\n    \"description\": \"web\",\n    \"user_id\": 2,\n    \"progress\": 50,\n    \"created_at\": \"2025-08-24T01:14:47.000000Z\",\n    \"updated_at\": \"2025-08-24T02:17:06.000000Z\",\n    \"tasks\": [\n        {\n            \"id\": 21,\n            \"title\": \"aaa\",\n            \"description\": \"aaaa\",\n            \"project_id\": 7,\n            \"user_id\": null,\n            \"status\": \"completed\",\n            \"progress\": 0,\n            \"created_at\": \"2025-08-24T02:17:06.000000Z\",\n            \"updated_at\": \"2025-08-24T02:17:06.000000Z\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Actualizar proyecto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Proyecto Actualizado\",\n  \"description\": \"Nueva descripción\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/projects/7",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"projects",
+								"7"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Proyecto actualizado",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Proyecto Actualizado\",\n  \"description\": \"Nueva descripción\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/projects/7",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"projects",
+										"7"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:23:21 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 7,\n    \"name\": \"Proyecto Actualizado\",\n    \"description\": \"Nueva descripción\",\n    \"user_id\": 2,\n    \"progress\": 50,\n    \"created_at\": \"2025-08-24T01:14:47.000000Z\",\n    \"updated_at\": \"2025-08-24T02:23:21.000000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Eliminar proyecto",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/projects/9",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"projects",
+								"9"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Proyecto eliminado",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/projects/9",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"projects",
+										"9"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:25:18 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Proyecto eliminado\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Tareas",
+			"item": [
+				{
+					"name": "Crear tarea",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Nueva Tarea\",\n  \"description\": \"Detalles de la tarea\",\n  \"project_id\": 7,\n  \"user_id\": 3,\n  \"status\": \"pending\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/tasks",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"tasks"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Tarea creada",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Nueva Tarea\",\n  \"description\": \"Detalles de la tarea\",\n  \"project_id\": 7,\n  \"user_id\": 3,\n  \"status\": \"pending\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/tasks",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"tasks"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:30:05 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"title\": \"Nueva Tarea\",\n    \"description\": \"Detalles de la tarea\",\n    \"project_id\": 7,\n    \"user_id\": 3,\n    \"status\": \"pending\",\n    \"updated_at\": \"2025-08-24T02:30:05.000000Z\",\n    \"created_at\": \"2025-08-24T02:30:05.000000Z\",\n    \"id\": 22,\n    \"project\": {\n        \"id\": 7,\n        \"name\": \"Proyecto Actualizado\",\n        \"description\": \"Nueva descripción\",\n        \"user_id\": 2,\n        \"progress\": 50,\n        \"created_at\": \"2025-08-24T01:14:47.000000Z\",\n        \"updated_at\": \"2025-08-24T02:30:05.000000Z\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Listar tareas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/tasks",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"tasks"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Listado de tareas",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/tasks",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"tasks"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 23 Aug 2025 20:25:46 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"title\": \"Configurar maquina\",\n        \"description\": \"Instalar programas y paquetes\",\n        \"project_id\": 1,\n        \"user_id\": 1,\n        \"status\": \"pending\",\n        \"progress\": 0,\n        \"created_at\": \"2025-08-23T20:24:22.000000Z\",\n        \"updated_at\": \"2025-08-23T20:24:22.000000Z\",\n        \"project\": {\n            \"id\": 1,\n            \"name\": \"Proyecto Prueba\",\n            \"description\": \"Ejemplo de creacion de proyecto\",\n            \"user_id\": 2,\n            \"progress\": 0,\n            \"created_at\": \"2025-08-23T18:58:49.000000Z\",\n            \"updated_at\": \"2025-08-23T18:58:49.000000Z\"\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Test User\",\n            \"email\": \"test@example.com\",\n            \"email_verified_at\": \"2025-08-23T18:23:19.000000Z\",\n            \"created_at\": \"2025-08-23T18:23:19.000000Z\",\n            \"updated_at\": \"2025-08-23T18:23:19.000000Z\"\n        }\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Actualizar tarea",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"completed\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/tasks/21",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"tasks",
+								"21"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Actualizar tarea",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"completed\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/tasks/21",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"tasks",
+										"21"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:32:22 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 21,\n    \"title\": \"aaa\",\n    \"description\": \"aaaa\",\n    \"project_id\": 7,\n    \"user_id\": null,\n    \"status\": \"completed\",\n    \"progress\": 0,\n    \"created_at\": \"2025-08-24T02:17:06.000000Z\",\n    \"updated_at\": \"2025-08-24T02:17:06.000000Z\",\n    \"project\": {\n        \"id\": 7,\n        \"name\": \"Proyecto Actualizado\",\n        \"description\": \"Nueva descripción\",\n        \"user_id\": 2,\n        \"progress\": 50,\n        \"created_at\": \"2025-08-24T01:14:47.000000Z\",\n        \"updated_at\": \"2025-08-24T02:32:22.000000Z\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Eliminar tarea",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{TOKEN_LOGIN}}"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL_LARAVEL}}/tasks/23",
+							"host": [
+								"{{BASE_URL_LARAVEL}}"
+							],
+							"path": [
+								"tasks",
+								"23"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Tarea eliminada",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{TOKEN_LOGIN}}"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL_LARAVEL}}/tasks/23",
+									"host": [
+										"{{BASE_URL_LARAVEL}}"
+									],
+									"path": [
+										"tasks",
+										"23"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.4.1"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 24 Aug 2025 02:31:36 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Tarea eliminada\"\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL_LARAVEL",
+			"value": "http://localhost:8000/api/",
+			"type": "default"
+		},
+		{
+			"key": "TOKEN_LOGIN",
+			"value": "1|14jOwaUkzNP1dC7hDVnyzg3OBgT1e8iKvddqcsyq65aa6e93",
+			"type": "default"
+		}
+	]
+}

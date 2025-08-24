@@ -19,8 +19,8 @@ Este proyecto es una plataforma para la gestión de proyectos y tareas, construi
 
 Clonar el repositorio desde GitHub:
 ```bash
-git clone https://github.com/tu-usuario/nombre-repositorio.git
-cd nombre-repositorio
+git clone https://github.com/fernando-cuba/gestion_proyectos_tareas.git
+cd gestion_proyectos_tareas
 ```
 ---
 
@@ -97,7 +97,7 @@ El frontend estará disponible en `http://localhost:8000/login`
 - Los cambios en las tareas actualizan dinámicamente el progreso del proyecto en el dashboard.
 - Mensajes de acción y errores se muestran usando **SweetAlert**.
 - Se utilizo **TailwindCSS 3** para los estilos.
-
+- Se genero una coleccion de Postman ([Descargar colección Postman: Administración de proyectos y Tareas](Administracion%20de%20proyectos%20y%20Tareas.postman_collection.json)) para pruebas del API.
 ---
 
 ## Contacto
