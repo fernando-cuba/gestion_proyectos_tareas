@@ -62,7 +62,6 @@ export default {
       }
     };
 
-    // Sincronizar cambios si cambian props
     watch(() => props.project, val => {
       name.value = val?.name || '';
       description.value = val?.description || '';

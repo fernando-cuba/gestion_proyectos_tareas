@@ -101,7 +101,6 @@ export default {
       }
     };
 
-    // Sincronizar cambios si props.task cambia
     watch(() => props.task, val => {
       title.value = val?.title || '';
       description.value = val?.description || '';

@@ -21,9 +21,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/projects', [ProjectController::class, 'index']);
     Route::get('/projects/{project}', [ProjectController::class, 'show']);
     Route::post('/projects', [ProjectController::class, 'store']);
+    Route::put('/projects/{project}', [ProjectController::class, 'update']);
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
 
     Route::get('/tasks/project/{project}', [TaskController::class, 'byProject']);
     Route::get('/tasks/user/{user}', [TaskController::class, 'byUser']);
+    Route::put('/tasks/{task}', [TaskController::class, 'update']);
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy']);
 });
 
 Route::middleware('auth:sanctum')->get('/users', function () {

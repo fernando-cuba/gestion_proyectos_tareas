@@ -9,11 +9,17 @@ class ProjectController extends Controller
 {
     public function index(Request $request)
     {
-        $projects = $request->user()->is_admin
-        ? Project::with('tasks')->get()
-        : Project::with('tasks')->where('user_id', $request->user()->id)->get();
+        $user = $request->user();
 
-        return response()->json($projects);
+        if ($user->is_admin) {
+            return Project::with('tasks.user')->get();
+        } else {
+            return Project::whereHas('tasks', function($q) use ($user) {
+                $q->where('user_id', $user->id);
+            })->with(['tasks' => function($q) use ($user) {
+                $q->where('user_id', $user->id);
+            }, 'tasks.user'])->get();
+        }
     }
 
     public function store(Request $request)

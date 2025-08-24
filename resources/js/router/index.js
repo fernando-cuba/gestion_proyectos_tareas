@@ -1,18 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Dashboard from '../views/Dashboard.vue';
-import ProjectView from '../views/ProjectView.vue';
+import Dashboard from '../views/Desarrollador/Dashboard.vue';
+import AdminProjectView from '../views/Admin/AdminProjectView.vue';
+import ProjectView from '../views/Desarrollador/ProjectView.vue';
 import Login from '../views/Login.vue';
 import Register from '../views/Register.vue';
 import { useUserStore } from '../stores/user';
-import AdminDashboard from '../views/AdminDashboard.vue';
+import AdminDashboard from '../views/Admin/AdminDashboard.vue';
 
 
 const routes = [
     { path: '/', component: Dashboard, meta: { requiresAuth: true } },
-    { path: '/project/:id', component: ProjectView, meta: { requiresAuth: true } },
+    { path: '/project/:id', component: AdminProjectView, meta: { requiresAuth: true } },
     { path: '/admin', component: AdminDashboard, meta: { requiresAuth: true, requiresAdmin: true } },
     { path: '/login', component: Login },
     { path: '/register', component: Register },
+    { path: '/project/:id', name: 'ProjectView', component: ProjectView, props: true }
 ];
 
 const router = createRouter({
